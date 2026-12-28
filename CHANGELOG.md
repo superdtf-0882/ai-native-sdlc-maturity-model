@@ -2,6 +2,55 @@
 
 All notable changes to the model are documented here. The model is a living document by design (Design Principle 10); this file is where its evolution is visible at a glance. Feedback and its disposition are tracked separately in `feedback_log.md`.
 
+## v1.6.0 — 2026-12-28
+
+**The model asks for stated ideals, sources read, and waits counted.** Eleven of the thirteen dimensions change: D2, D3, D4 and D6 to D13. D1 and D5 stand, and so do the five levels and their names. Ratified by David Facer ("Approve the SDLC model's new words as CC's 1664 brief gives them, in the two files it names, whose changed words I have gone over on DT2's page, the essays and the no-guessing rule among them, with the shorter step from C to D in D10 and the no-guessing rule in my voice, so that the scoring rules come to me next on a line of their own, which serves my intent to maintain theory and evidence as parallel, coupled efforts -- David Facer 12/28/2026"), drafted by DTOG and traced by DT2. The scoring rules that match, `SPEC-D6-SCORE` v1.7 in the practice's own repository, were ratified before the release ("Ratify the SDLC scoring rules, version 1.7, as CC's 1666 brief gives them, in DT2's draft with the three choices it names, to take the place of version 1.6 when the model's new version is released and before any run, which serves my intent to maintain theory and evidence as parallel, coupled efforts -- David Facer 12/28/2026").
+
+**D8 is rewritten. A D8 score against v1.5.0 or earlier is not comparable with one against v1.6.0, at any level.** In the other dimensions a score may move as follows:
+
+| Dimension | A score taken against v1.5.0 may move |
+|---|---|
+| The two notes on people and agents | Either way, in any dimension that names a function. Up, where a test couldn't be applied to one person with several agents. Down, where a function's people have what the level asks and its agents don't. |
+| D1 | None of its own. The reading note restates what the test for B already asks. |
+| D2 | A D may read C where a requirement does not name the personas it serves, or an agent does not read them there. |
+| D3 | A B may read C where the thesis was revised after it was first issued and before any launch. |
+| D4 | A D may read C where specifications generate reliably and do not say what the builder may decide or what it does at a gap. |
+| D5 | None of its own. |
+| D6 | A D may read C where agents are given the rules and work from their memory of them, or where the standards aren't kept in one corpus that agents can traverse. |
+| D7 | A B may read A where test-first is claimed with no failing record. A C may read B where generated tests have never been shown to fail, or where what a test covers is stated from its author's description and wasn't measured. |
+| D8 | Rewritten. A score against v1.5.0 is not comparable at any level. |
+| D9 | A B may read A where several agents share one copy, or where a change can't be traced to its agent and session. A C may read B where its environments are defined as code and its agents' workspaces are still made by hand. |
+| D10 | A B may read A where the ask for an approval does not state what the release changes and what was verified, or the approver's words are not recorded. |
+| D10 | A C may read B where changes release with no class approved in advance; where a class approved in advance holds a release that cannot be undone or one an obligation requires a person to approve; or where a change lands without checks that passed on the state an earlier one left. |
+| D10 | A D may read C where approval is automated with no named giver or conditions, or a class's standing cannot be shown from its record. |
+| D10 | A C held there only because it kept per-release approval for what cannot be undone may read D. |
+| D11 | A C may read B where acts carry no reference to their work and intent, or where attribution or authority rests on the actor's own statement. A D may read C where authority is checked when work is planned and not when the act happens. |
+| D12 | A B, C or D may read one lower where traces are mature and decisions and plans are not recorded, structured, or oriented from. |
+| D13 | A C may read B where the cycle is tracked by stage and waiting is not separated. |
+
+Where a level's rule builds on the level below it, a change at one level can move a score at any level above. A practice scored against this version reads each changed dimension from its lowest changed level up.
+
+Changed in the matrix:
+- **D4:** a specification says which decisions are the builder's, and what the builder does where it is silent.
+- **D6:** the standards live in one corpus agents can traverse, and are read at their source and again after a loss of context.
+- **D7:** a test is on record failing first; generated tests are shown able to fail; what a test covers is measured.
+- **D8:** rewritten, from catching defects by inspection to stating what an acceptable change must show and removing the causes of what falls short. Its step from C to D is named lumpy (README, Open items).
+- **D9:** agents' workspaces are covered: no collisions, no waiting for a place to work, and each change traceable to its agent and session. From C up an environment includes them.
+- **D10:** an approval is asked for in a stated form and recorded in the approver's words; at C a class of release is approved in advance; at D its standing is earned from the record; and a change is validated against the state it lands on.
+- **D11:** the floor adds the work and the intent an act serves, established by the admitting system and not by the actor; at D authority is checked when the act happens. The five conditions are cited from the Strata page.
+- **D12:** decisions and plans are recorded, then linked, and then what an agent orients from, with a test that it can.
+- **D13:** at C, waiting is separated from working and counted by kind.
+- **How to read this model:** two sentences, on the no-guessing rule and on people and agents. **Cross-dimension boundaries:** four new notes, D6 / D12, D7 / D8, D8 / D12 and D9 / D11.
+
+Changed beside it:
+- `shared_intelligence_layer.md` to STD-SHARED-INTELLIGENCE v1.4: D2 at D, one test in D3, and two reading sentences.
+- `no_guessing_rule.md` added: a second rule for the family, in David Facer's words.
+- `deep_dives/`: D8 rewritten; D2, D4, D6, D7 and D9 to D13 revised.
+- `short_form.yml`: 18 of the 65 cells re-worded. Three more had definitions that changed; they were read again and still hold. The other 44 definitions are unchanged.
+- `README.md`: the definitions of D8, D9 and D11 follow the matrix.
+
+Work Item OKF-TOGAF#304.
+
 ## v1.5.0 — 2026-10-18
 
 **D1–D3 measure how current the intelligence is when a question arrives, not how often it is updated.** `shared_intelligence_layer.md` moves to STD-SHARED-INTELLIGENCE v1.3, ratified by David Facer ("I ratify STD-SHARED-INTELLIGENCE v1.3 and SPEC-D6-SCORE v1.6 as 480-CC prepares them, with 235-DT2's fix and answers and 236-DT2's list removals, as 483-CC applies them -- David Facer 10/18/2026"), drafted by DTOG and traced by DT2.

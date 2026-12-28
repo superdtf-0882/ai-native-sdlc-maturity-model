@@ -1,6 +1,6 @@
 # AI-Native SDLC Maturity Model — working framework
 
-**Version 1.5.0 — 2026-10-18.** D1–D3 are inherited by reference from `shared_intelligence_layer.md` (`STD-SHARED-INTELLIGENCE` v1.3), which measures how current an organization's market, persona and competitive intelligence is when a question arrives, not how often it is updated: one consistent method and one kept body of intelligence is B, whether a schedule or a question set the work off, and C is the answer already there, dated before the question. The matrix and the shared layer are in the model family's common form (STD-MODEL-PARTS v1.1), and the level names have one home, `family_maturity_levels.md` (`STD-FAMILY-LEVELS` v1.0). Every release since v1.0.0 (2026-07-19) is in `CHANGELOG.md`, and each is tagged.
+**Version 1.6.0 — 2026-12-28.** Eleven of the thirteen dimensions change, so that the model asks for stated ideals, sources read and waits counted. Code review (D8) is rewritten, and its earlier scores are not comparable. D1–D3 are inherited by reference from `shared_intelligence_layer.md` (`STD-SHARED-INTELLIGENCE` v1.4), which measures how current an organization's market, persona and competitive intelligence is when a question arrives, not how often it is updated: one consistent method and one kept body of intelligence is B, whether a schedule or a question set the work off, and C is the answer already there, dated before the question. The matrix and the shared layer are in the model family's common form (STD-MODEL-PARTS v1.1), and the level names have one home, `family_maturity_levels.md` (`STD-FAMILY-LEVELS` v1.0). Every release since v1.0.0 (2026-07-19) is in `CHANGELOG.md`, and each is tagged.
 
 **Versions.** The release tag versions the repository, and the model's version line names the tag it is at, every release (STD-MODEL-PARTS v1.1 §4C). `CHANGELOG.md` says what each release changed.
 
@@ -81,16 +81,16 @@ The capability to define, encode, and enforce architectural standards and design
 The capability to couple test/specification authoring with implementation as one motion, and to scale verification coverage as generation volume scales.
 
 **D8. Code verification & review**
-The capability to apply human and automated judgment to generated code for correctness, security, maintainability, and alignment with intent, scaled appropriately to risk.
+The capability to establish that a generated change is correct, secure, maintainable, and aligned with intent, with human and automated judgment scaled to risk: first by inspection and guardrails, then by stating what an acceptable change must show and fixing at its source whatever keeps changes from showing it.
 
 **D9. Environment management**
-The capability to provision, configure, and maintain the environments (dev/QA/staging/prod, etc.) through which code moves, including parity, ephemerality, self-provisioning, and cleanup.
+The capability to provision, configure, and maintain the environments (dev/QA/staging/prod, etc.) through which code moves, and the workspaces agents work in, including parity, ephemerality, self-provisioning, and cleanup. Agents' workspaces are organized so that agents can work efficiently, collisions are avoided, and traceability is strictly preserved. From Level C up, an environment includes the workspace an agent works in.
 
 **D10. Release discipline**
 The capability to govern how validated changes move into production — gating, approval, rollback, compliance, and release communications — as a compressible, on-demand cycle rather than a fixed cadence.
 
 **D11. Security & compliance**
-The capability to identify, assess, and mitigate security and regulatory risk introduced at any stage of the lifecycle — including risk novel to AI-generated artifacts and agent tooling — by making every agent action attributable, bounded to its authorized extent and least-privileged against a declared minimum, and observed. (Rewritten in v1.3.0, 2026-10-06; no longer deferred — see `CHANGELOG.md`.)
+The capability to identify, assess, and mitigate security and regulatory risk introduced at any stage of the lifecycle — including risk novel to AI-generated artifacts and agent tooling — by making every agent action attributable to an agent, a session and an initiating human, resolved to the work and the intent it serves, bounded to its authorized extent and least-privileged against a declared minimum each role documents, and observed so that departures from the minimum are read as telemetry. Refusal is reserved for what every act must carry — a named actor, an authority path, and the work it belongs to — for the irreversible, and for what an obligation names; every departure from the declared minimum is measured. (Rewritten in v1.3.0, 2026-10-06; no longer deferred — see `CHANGELOG.md`.)
 
 **D12. Instrumentation & observability**
 The capability to monitor, trace, and evaluate system behavior in production, and to structure organizational knowledge (decisions, plans, metrics) for equal consumption by humans and agents, closing the loop back to upstream dimensions (notably D1). If AI is only used to generate deterministic artifacts (e.g., code, tests, IaC) and is not in the runtime decision path, production observability requirements stay primarily classical; AI-specific tracing/evaluation applies at build time.
@@ -118,13 +118,15 @@ A diagram of the sequential main line (D1–D3 → fused D4/D5/D7 motion; D6 →
 
 - **D11's B→C — named lumpy, not split (2026-10-06).** Per Design Principle 8. In the v1.3.0 rewrite this one step makes the floor a gate, documents each role's authorized extent and declared minimum, installs observation of every departure, and starts reading the log on a cadence — a larger-than-average lift, recorded rather than smoothed over. Splitting it would make one level carry two unrelated things; the step's opening, *"Make the floor a gate"*, keeps its first part legible. The earlier candidate, D11's C→D in v1.2.0, no longer exists in that form.
 
+- **D8's C→D — named lumpy, not split (2026-12-28).** Per Design Principle 8. In the v1.6.0 rewrite this one step writes down what an acceptable change must show, gives review to a role that cannot land what it reviews, and moves the work from catching defects to removing their causes. It is a larger lift than D8's other steps and is recorded rather than smoothed over, as D11's B→C is.
+
 - **D4/D5/D7 fusion at E** — resolved via shared "sequence-agnostic" property language, each dimension describing the same fused motion from its own vantage (specification/prototype/test) without restating the others' content. **D1/D2/D3 fusion at E** — resolved via shared "converged intelligence layer" object language (anchored to a real-world reference: expona.ai), each dimension describing the same converged layer from its own input lens (market/buyer/competitive) without restating the others' content. Both patterns may be worth revisiting as a named structural feature of the model — dimensions that are organizationally distinct at low maturity but converge into one system at E, either around a shared property (D4/D5/D7) or a shared object (D1/D2/D3). D9/D10 (parallel/continuous in CI/CD) is a third instance of dimensions converging, though without merging language at the E-level text itself.
 
 - **D5-E — discard-and-rebuild is preserved, not eliminated.** D5-E was deliberately worded so that fusion (per D4/D5/D7) makes the carry-forward-vs-discard decision cheap and fast, without implying that discarding a prototype is itself a sign of immaturity. Per Design Principle 3 (context-relative targets), "build to understand, then throw away" remains a legitimate choice at any maturity level.
 
 - **D12/D13 — built on a non-determinism-location principle.** D12's ladder is organized around the question "where does non-determinism currently live in our delivery system — build-time generation (D4-D8) or runtime decisions (D9-E/D10-E)?" rather than "do we have RAG/trace/eval." This deliberately separates D12 (observability of the org's own delivery system) from the separate question of whether the org's product has AI in its runtime path (which is a product-architecture question, out of scope for this model). D13 depends on D12 reaching roughly C/D before stage-resolved cycle-time attribution is possible — D12 and D13 are closely coupled rung-for-rung.
 
-- **D8/D11 relationship.** D8's "structurally independent AI review layer becomes enforceable" (C→D) and D11's refusals becoming non-bypassable at the point of action (C→D, v1.3.0) are plausibly the same organizational shift viewed from two dimensions (review and security). D8's definition carries a permanent cross-reference note: review of generated code (D8) is not a substitute for bounding agent execution (D11) at any maturity level — the two dimensions address different surfaces.
+- **D8/D11 relationship.** D8's review by a structurally independent role that cannot land what it reviews (C→D, v1.6.0) and D11's refusals becoming non-bypassable at the point of action (C→D, v1.3.0) are plausibly the same organizational shift viewed from two dimensions (review and security). D8's definition carries a permanent cross-reference note: review of generated code (D8) is not a substitute for bounding agent execution (D11) at any maturity level — the two dimensions address different surfaces.
 
 **Carried forward, not yet addressed:**
 
@@ -139,10 +141,12 @@ Locked baseline. All 13 dimensions defined A–E. The open items above are carri
 
 ## Files in this repo
 
-- `ai_native_sdlc_maturity_model.xlsx` — the full A–E maturity matrix for all 13 dimensions (D1–D3 and D11 pending regeneration — see `shared_intelligence_layer.md` and `CHANGELOG.md` v1.3.0)
+- `ai_native_sdlc_maturity_model.xlsx` — the full A–E maturity matrix for all 13 dimensions (unchanged since 2026-06-13 and out of date; the markdown is the source of truth)
 - `ai_native_sdlc_maturity_model.md` — markdown version of the matrix for D4–D13; D1–D3 inherited by reference (2026-07-23)
-- `shared_intelligence_layer.md` — canonical D1–D3 source (`STD-SHARED-INTELLIGENCE` v1.3)
+- `shared_intelligence_layer.md` — canonical D1–D3 source (`STD-SHARED-INTELLIGENCE` v1.4)
 - `family_maturity_levels.md` — the five level names, their one-line descriptions and the general shape (`STD-FAMILY-LEVELS` v1.0), the one home every model's names section points to
+- `guardrail_rule.md` — the family's rule on controls, in one sentence, cited by this model and by the others from their next releases
+- `no_guessing_rule.md` — the family's rule on claims, in two sentences, cited by this model and by the others from their next releases
 - `short_form.yml` — one-sentence-per-cell compression of all 13 dimensions, derived from this matrix and `shared_intelligence_layer.md`, for consumption by external sites (e.g. aimaturitymodels.com's Whole-Model View); not a source of truth, regenerate if it diverges
 - `deep_dives/` — narrative-style Per-Dimension Deep-Dive content (one file per dimension), for aimaturitymodels.com's Deep-Dive pages; derived from this matrix and `shared_intelligence_layer.md`, not independently versioned
 - `d1-d3-superseded-v1.1.0.md` — predecessor D1–D3 text, preserved verbatim as historical evidence, not current authority
