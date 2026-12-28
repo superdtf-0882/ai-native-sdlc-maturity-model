@@ -20,7 +20,7 @@
 #
 # Full definitions, transitions, and reasoning live in
 # ai_native_sdlc_maturity_model.md (D4-D13) and shared_intelligence_layer.md
-# (D1-D3, STD-SHARED-INTELLIGENCE v1.3) -- this file is a compression of
+# (D1-D3, STD-SHARED-INTELLIGENCE v1.4) -- this file is a compression of
 # those, not a replacement for them.
 #
 # PROVENANCE (briefs/2026-07-25-compression-provenance/): this compression
@@ -96,6 +96,13 @@
 #     "not periodic" named the cadence the new text no longer measures;
 #     the other 5 still hold, so their text is unchanged
 #
+# RE-VERIFIED 2026-12-28 against 423f8fd (the text commit of v1.6.0), per cell:
+#   * all 65 level definition paragraphs compared at b070916 and at 423f8fd
+#     by the family parser: 21 changed, 44 identical
+#   * 18 cells re-worded for their new definitions, 7-9 words each
+#   * the other 3 changed definitions (D10.B, D11.C, D11.D) read
+#     against their cells: each cell still holds, so its text is unchanged
+#
 # THE CHECK NOW CITES source_matrix_commit AND NOT THE TAG. As originally
 # written it hardcoded v1.2.0, so once any commit landed past that tag it
 # would report stale forever regardless of content -- which is what it did
@@ -110,8 +117,8 @@
 # transition notes move these files without touching what is compressed.
 
 version: "1.2.0"
-source_matrix_version: "1.5.0"
-source_matrix_commit: "b070916236e073b4fa1e4d4acbf7fc0291a2bb2f"
+source_matrix_version: "1.6.0"
+source_matrix_commit: "423f8fd7096aeafd41862ea11f3202689806210d"
 generated: "2026-07-24"
 
 dimensions:
@@ -130,7 +137,7 @@ dimensions:
       A: "Ad hoc AI use, individual preference only, inconsistent."
       B: "Consistent AI synthesis exists, but personas ship static."
       C: "AI keeps personas live against real usage signal."
-      D: "Functions consume shared AI persona model, still hand-adapting."
+      D: "Functions and agents consume one persona model, hand-adapting."
       E: "AI auto-generates each function's persona view directly."
 
   D3:
@@ -148,7 +155,7 @@ dimensions:
       A: "No AI role; informal tickets, no real structure."
       B: "No AI role; shared record, purely human traceability."
       C: "No AI role; shared human access to specs."
-      D: "AI generates code and tests directly from spec."
+      D: "AI generates from specs that state the builder's decisions."
       E: "AI generates both directions, spec to artifact, back."
 
   D5:
@@ -166,32 +173,32 @@ dimensions:
       A: "Tribal knowledge only; no AI involvement at all."
       B: "Humans write code; humans manually enforce it against docs."
       C: "Deterministic tooling, not AI judgment, catches common violations."
-      D: "Agents apply the encoded rules during their own generation."
+      D: "Agents generate from rules read at source, never guessed."
       E: "Agents propose rule changes; a human architect still approves."
 
   D7:
     title: "Test-driven development"
     levels:
       A: "Humans write tests only after the code exists."
-      B: "Humans write tests first, manually translated from the spec."
-      C: "AI derives tests directly from the spec, repeatably."
+      B: "Humans or agents write tests first, recorded failing."
+      C: "AI derives tests from spec, proven able to fail."
       D: "AI generates tests as the spec itself is written."
       E: "Spec, test, and prototype generation fused, scaling with volume."
 
   D8:
     title: "Code verification & review"
     levels:
-      A: "Only human review exists; there is no automation."
-      B: "Non-AI gates run first; humans still review everything uniformly."
-      C: "Humans triage by risk; low-risk clears on automation alone."
-      D: "An independent AI reviewer performs first-pass review, separately."
-      E: "The AI reviewer's own accuracy is checked against outcomes."
+      A: "Humans or agents inspect every change; nothing scales."
+      B: "Guardrails block agreed failures; agent changes still reviewed uniformly."
+      C: "Review follows risk; agents declare what they verified."
+      D: "Independent agent role checks changes against the stated ideal."
+      E: "Agent review and guardrails are pruned on outcome evidence."
 
   D9:
     title: "Environment management"
     levels:
-      A: "No environment separation exists; this is entirely manual."
-      B: "Environments exist but are manually provisioned by a human."
+      A: "No separation; agents and people share one mutable copy."
+      B: "Environments and agent workspaces are separated, provisioned by hand."
       C: "Environments are defined as code; a human still triggers."
       D: "A human action triggers on-demand provisioning from templates."
       E: "Agents self-provision and tear down within human-set policy."
@@ -201,8 +208,8 @@ dimensions:
     levels:
       A: "Releases are fully human-gated, on a fixed cadence."
       B: "Automated gates run; human approval and comms remain manual."
-      C: "Deploys trigger automatically on passing gates; rollback stays exceptional."
-      D: "Approval, compliance, and rollback are fully automated, policy-governed."
+      C: "Pre-approved changes deploy on passing gates; rollback stays exceptional."
+      D: "Standing approval earned from the record; compliance, rollback automated."
       E: "Live system signals govern expansion or rollback of releases."
 
   D11:
@@ -218,9 +225,9 @@ dimensions:
     title: "Instrumentation & observability"
     levels:
       A: "Monitoring covers infrastructure only; no AI structuring exists."
-      B: "AI generation produces some trace, but it goes unretained."
-      C: "AI traces are retained systematically, diagnosing failure patterns."
-      D: "AI's own role in runtime decisions is separately traced."
+      B: "AI traces exist but are read only per incident."
+      C: "AI traces diagnose patterns; agents traverse linked decisions."
+      D: "Runtime AI is traced; agents orient from the record."
       E: "Build, runtime, and production telemetry are all equally visible."
 
   D13:
@@ -228,6 +235,6 @@ dimensions:
     levels:
       A: "No AI role; cycle time is simply unmeasured."
       B: "No AI role; humans measure cycle time retrospectively only."
-      C: "Cycle time is tracked continuously; humans name the bottleneck."
+      C: "Cycle time tracked continuously; waiting is separated from working."
       D: "Fixing the bottleneck is funded like ordinary feature work."
       E: "AI evidence and fixing compress response time to days."
