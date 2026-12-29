@@ -2,6 +2,31 @@
 
 All notable changes to the model are documented here. The model is a living document by design (Design Principle 10); this file is where its evolution is visible at a glance. Feedback and its disposition are tracked separately in `feedback_log.md`.
 
+## v1.6.1 — 2026-12-29
+
+**A wording release: it mends passages that could be read a second way.** Two AI agents scored one sample practice against v1.6.0, one with the scoring rules and one without. They gave the same level on every changed dimension, and found places where the words could be read otherwise. Four more scored drafts of this release, one after another. The first three found more, and each time the draft was mended. The fourth gave the level expected on all 23 items it scored. The words were approved by David Facer on 12/28/2026 ("Yes, I approve the SDLC words, start the build", and for what the trials then changed, "Yes, I approve the SDLC page and both PDLC choices"). They were drafted by DT2, and DTOG read an earlier draft. The scoring rules that match, `SPEC-D6-SCORE` v1.8 in the practice's own repository, were ratified before the release ("Ratify the SDLC scoring rules, version 1.8, as CC's 1687 brief gives them, in DT2's later draft, in place of the line I signed on CC's 1682 brief, to take the place of version 1.7 when the model's small release is out and before any run, which serves my intent to maintain theory and evidence as parallel, coupled efforts -- David Facer 12/28/2026").
+
+| Passage | A score taken against v1.6.0 may move |
+|---|---|
+| D8, Level C, its test and the step to it | A B may read C where it was held there only because an agent reviews a middle tier, in a session that did not write the change. A C may read B where a middle-tier change is reviewed by the person, or in the session, that wrote it. A person who asked an agent for a change did not write it. |
+| D10, Level B, its test and the step to it | An A may read B where it was held there only because a person approves a class of releases in advance. |
+| D10, the test for Level C and the step to it | A C may read B where a class approved in advance allows a release that cannot be undone and had not yet made one, or where only the version was counted and not the data. |
+| D2, Level D and its test | A D may read C where agents read the personas only now and then. Under the scoring rules v1.8, a B may read C where it was held there only because the personas are refreshed on a schedule, often enough that questions find them current. |
+| D1 and D3 | None of their own: their essays changed, and the reading notes, which the last row covers. Under the scoring rules v1.8, a B may read C where it was held there only because the record is worked on a schedule, often enough that questions find it current. |
+| Any dimension | A level scored from its description alone, or from its test alone, may move where the other does not hold. A level lost only because the practice had gone past what the level describes, or had automated what it calls manual, may be regained. |
+
+A score moves down only where a looser reading had held it up. The five levels, their names and the thirteen definitions stand, and so do 62 of the 65 level texts.
+
+Changed:
+- `ai_native_sdlc_maturity_model.md`: "How to read this model"; D8 at Level C, its test and its step from B to C; D10 at Level B, its test and its step from A to B; D10's step from B to C and that step's test; and the version lines.
+- `shared_intelligence_layer.md` to STD-SHARED-INTELLIGENCE v1.5: its reading notes, and D2 at Level D with its test.
+- `deep_dives/d1.md` and `deep_dives/d3.md`: they described a "standing feed", which the shared layer stopped asking for in v1.3, and D1's first step now names the one kept record. D1's closing note loses a sentence that was out of date.
+- `deep_dives/d10.md`: its first step says that an approval may cover a class of releases in advance.
+- `README.md`: the version, and the layer's.
+- `short_form.yml`: the cells for D2 at D, D8 at C and D10 at B were read against their new definitions and still hold, so no cell is re-worded.
+
+Work Item OKF-TOGAF#315.
+
 ## v1.6.0 — 2026-12-28
 
 **The model asks for stated ideals, sources read, and waits counted.** Eleven of the thirteen dimensions change: D2, D3, D4 and D6 to D13. D1 and D5 stand, and so do the five levels and their names. Ratified by David Facer ("Approve the SDLC model's new words as CC's 1664 brief gives them, in the two files it names, whose changed words I have gone over on DT2's page, the essays and the no-guessing rule among them, with the shorter step from C to D in D10 and the no-guessing rule in my voice, so that the scoring rules come to me next on a line of their own, which serves my intent to maintain theory and evidence as parallel, coupled efforts -- David Facer 12/28/2026"), drafted by DTOG and traced by DT2. The scoring rules that match, `SPEC-D6-SCORE` v1.7 in the practice's own repository, were ratified before the release ("Ratify the SDLC scoring rules, version 1.7, as CC's 1666 brief gives them, in DT2's draft with the three choices it names, to take the place of version 1.6 when the model's new version is released and before any run, which serves my intent to maintain theory and evidence as parallel, coupled efforts -- David Facer 12/28/2026").

@@ -1,6 +1,6 @@
 # AI-Native SDLC Maturity Model — working framework
 
-**Version 1.6.0 — 2026-12-28.** Eleven of the thirteen dimensions change, so that the model asks for stated ideals, sources read and waits counted. Code review (D8) is rewritten, and its earlier scores are not comparable. D1–D3 are inherited by reference from `shared_intelligence_layer.md` (`STD-SHARED-INTELLIGENCE` v1.4), which measures how current an organization's market, persona and competitive intelligence is when a question arrives, not how often it is updated: one consistent method and one kept body of intelligence is B, whether a schedule or a question set the work off, and C is the answer already there, dated before the question. The matrix and the shared layer are in the model family's common form (STD-MODEL-PARTS v1.1), and the level names have one home, `family_maturity_levels.md` (`STD-FAMILY-LEVELS` v1.0). Every release since v1.0.0 (2026-07-19) is in `CHANGELOG.md`, and each is tagged.
+**Version 1.6.1 — 2026-12-29.** A wording release: it mends passages that could be read two ways, and says when a level is reached. Version 1.6.0, on 2026-12-28, changed eleven of the thirteen dimensions, so that the model asks for stated ideals, sources read and waits counted. It rewrote code review (D8), whose scores against earlier versions are not comparable. D1–D3 are inherited by reference from `shared_intelligence_layer.md` (`STD-SHARED-INTELLIGENCE` v1.5), which measures how current an organization's market, persona and competitive intelligence is when a question arrives, not how often it is updated: one consistent method and one kept body of intelligence is B, whether a schedule or a question set the work off, and C is the answer already there, dated before the question. The matrix and the shared layer are in the model family's common form (STD-MODEL-PARTS v1.1), and the level names have one home, `family_maturity_levels.md` (`STD-FAMILY-LEVELS` v1.0). Every release since v1.0.0 (2026-07-19) is in `CHANGELOG.md`, and each is tagged.
 
 **Versions.** The release tag versions the repository, and the model's version line names the tag it is at, every release (STD-MODEL-PARTS v1.1 §4C). `CHANGELOG.md` says what each release changed.
 
@@ -143,7 +143,7 @@ Locked baseline. All 13 dimensions defined A–E. The open items above are carri
 
 - `ai_native_sdlc_maturity_model.xlsx` — the full A–E maturity matrix for all 13 dimensions (unchanged since 2026-06-13 and out of date; the markdown is the source of truth)
 - `ai_native_sdlc_maturity_model.md` — markdown version of the matrix for D4–D13; D1–D3 inherited by reference (2026-07-23)
-- `shared_intelligence_layer.md` — canonical D1–D3 source (`STD-SHARED-INTELLIGENCE` v1.4)
+- `shared_intelligence_layer.md` — canonical D1–D3 source (`STD-SHARED-INTELLIGENCE` v1.5)
 - `family_maturity_levels.md` — the five level names, their one-line descriptions and the general shape (`STD-FAMILY-LEVELS` v1.0), the one home every model's names section points to
 - `guardrail_rule.md` — the family's rule on controls, in one sentence, cited by this model and by the others from their next releases
 - `no_guessing_rule.md` — the family's rule on claims, in two sentences, cited by this model and by the others from their next releases
