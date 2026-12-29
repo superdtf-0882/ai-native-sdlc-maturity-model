@@ -20,7 +20,7 @@
 #
 # Full definitions, transitions, and reasoning live in
 # ai_native_sdlc_maturity_model.md (D4-D13) and shared_intelligence_layer.md
-# (D1-D3, STD-SHARED-INTELLIGENCE v1.4) -- this file is a compression of
+# (D1-D3, STD-SHARED-INTELLIGENCE v1.5) -- this file is a compression of
 # those, not a replacement for them.
 #
 # PROVENANCE (briefs/2026-07-25-compression-provenance/): this compression
@@ -103,6 +103,12 @@
 #   * the other 3 changed definitions (D10.B, D11.C, D11.D) read
 #     against their cells: each cell still holds, so its text is unchanged
 #
+# RE-VERIFIED 2026-12-29 against 2a50793 (the text commit of v1.6.1), per cell:
+#   * all 65 level definition paragraphs compared at 423f8fd and at 2a50793
+#     by the family parser: 3 changed (D2.D, D8.C, D10.B), 62 identical
+#   * each of the three read against its cell: the cells still hold, so
+#     their text is unchanged and no cell is re-worded
+#
 # THE CHECK NOW CITES source_matrix_commit AND NOT THE TAG. As originally
 # written it hardcoded v1.2.0, so once any commit landed past that tag it
 # would report stale forever regardless of content -- which is what it did
@@ -117,8 +123,8 @@
 # transition notes move these files without touching what is compressed.
 
 version: "1.2.0"
-source_matrix_version: "1.6.0"
-source_matrix_commit: "423f8fd7096aeafd41862ea11f3202689806210d"
+source_matrix_version: "1.6.1"
+source_matrix_commit: "2a50793afd0ebe4f37a932ef6b14aa66f2917254"
 generated: "2026-07-24"
 
 dimensions:
